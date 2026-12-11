@@ -1,42 +1,4 @@
 mport os
-from telegram import Update
-from telegram.ext import (
-   Application,
-   CommandHandler,
-   ContextTypes
-)
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-   await update.message.reply_text(
-       "Welcome to Academy Quiz Maker! 🎓"
-   )
-async def chat_id(update: Update, context: ContextTypes.DEFAULT_TYPE):
-   await update.message.reply_text(
-       f"Chat ID: {update.effective_chat.id}"
-   )
-def main():
-   token = os.getenv("BOT_TOKEN")
-   if not token:
-       raise RuntimeError("BOT_TOKEN is missing")
-   app = Application.builder().token(token).build()
-   app.add_handler(CommandHandler("start", start))
-   app.add_handler(CommandHandler("id", chat_id))
-   app.run_polling()
-if __name__ == "__main__":
-   main()
-: python-telegram-bot==21.6 by neda nia
-neda nia
-11:55 AM
-:
-python-telegram-bot==21.6
-Today
-9294534980:AAEq7-1Qk7732I7Wx3NTP-ybRTJDI2bB... by neda nia
-neda nia
-4:42 PM
-9294534980:AAEq7-1Qk7732I7Wx3NTP-ybRTJDI2bBddo
-import os import re import asyncio im... by neda nia
-neda nia
-5:18 PM
-import os
 import re
 import asyncio
 import logging
@@ -74,7 +36,11 @@ def parse_questions(text):
    blocks = re.split(r"\n\s*\n", text.strip())
    questions = []
    for block in blocks:
-       lines = [line.strip() for line in block.splitlines() if line.strip()]
+       lines = [
+           line.strip()
+           for line in block.splitlines()
+           if line.strip()
+       ]
        if len(lines) != 6:
            raise ValueError("Each question must have 6 lines.")
        question = lines[0].removeprefix("Q:").strip()
@@ -190,3 +156,4 @@ def main():
 if __name__ == "__main__":
    main()
 has context menu
+
