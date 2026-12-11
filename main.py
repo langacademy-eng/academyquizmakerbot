@@ -1,4 +1,4 @@
-mport os
+import os
 import re
 import asyncio
 import logging
@@ -156,4 +156,3 @@ def main():
 if __name__ == "__main__":
    main()
 has context menu
-
